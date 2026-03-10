@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Test Ride</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Book Your Test Ride</h1>
+</header>
+
+<div class="form-box">
+
+<form onsubmit="return confirmBooking()">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<select id="bike" required>
+    <option value="">Select Bike</option>
+    <option>Yamaha R15</option>
+    <option>KTM Duke 200</option>
+    <option>Bajaj Pulsar 220F</option>
+    <option>TVS Apache RTR 160</option>
+    <option>Honda CBR150R</option>
+    <option>Suzuki Gixxer SF</option>
+    <option>Kawasaki Ninja 300</option>
+    <option>Hero Xtreme 160R</option>
+    <option>BMW G 310 R</option>
+</select>
+
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+
+<select id="city" required>
+    <option value="">Select City</option>
+    <option>Hyderabad</option>
+    <option>Vijayawada</option>
+    <option>Visakhapatnam</option>
+    <option>Guntur</option>
+    <option>Tirupati</option>
+</select>
+
+<textarea id="address" placeholder="Address" required></textarea>
+
+<button class="btn" type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+<script>
+function confirmBooking() {
+
+    var name = document.getElementById("name").value;
+    var bike = document.getElementById("bike").value;
+    var date = document.getElementById("date").value;
+    var time = document.getElementById("time").value;
+
+    // Create booking object
+    var booking = {
+        name: name,
+        bike: bike,
+        date: date,
+        time: time
+    };
+
+    // Get existing bookings
+    var bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    // Add new booking
+    bookings.push(booking);
+
+    // Save back to localStorage
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+
+    alert("✅ Thank you " + name + 
+          "! Your test ride for " + bike + 
+          " on " + date + " at " + time +
+          " has been successfully booked.");
+
+    // Redirect to record page
+    window.location.href = "record.html";
+
+    return false; // Prevent page reload
+}
+</script>
+
+</body>
+</html>

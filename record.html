@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>📋 Booking Records</h1>
+</header>
+
+<div class="form-box" style="width:700px;">
+
+<table border="1" width="100%" id="bookingTable">
+<tr>
+    <th>S.No</th>
+    <th>Name</th>
+    <th>Bike</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Action</th>
+</tr>
+</table>
+
+<br>
+<button class="btn" onclick="clearRecords()">Clear All Records</button>
+<br><br>
+<a href="booking.html">
+    <button class="btn">Back to Booking</button>
+</a>
+
+</div>
+
+<script>
+
+var bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+var table = document.getElementById("bookingTable");
+
+// Display bookings
+bookings.forEach(function(b, index){
+
+    var row = table.insertRow();
+
+    row.insertCell(0).innerHTML = index + 1;
+    row.insertCell(1).innerHTML = b.name;
+    row.insertCell(2).innerHTML = b.bike;
+    row.insertCell(3).innerHTML = b.date;
+    row.insertCell(4).innerHTML = b.time;
+    row.insertCell(5).innerHTML = 
+        "<button onclick='deleteRecord(" + index + ")'>Delete</button>";
+
+});
+
+// Delete single record
+function deleteRecord(index) {
+    bookings.splice(index, 1);
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+    location.reload();
+}
+
+// Clear all records
+function clearRecords(){
+    localStorage.removeItem("bookings");
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
